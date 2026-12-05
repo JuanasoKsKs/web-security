@@ -6,3 +6,4 @@ RUN go mod download
 COPY . .
 EXPOSE 3030 4040
 CMD ["go", "run", "./cmd/server"]
+

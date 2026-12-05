@@ -61,6 +61,12 @@ func (handler *Handler) Page(responseWriter http.ResponseWriter, request *http.R
 	if !ok {
 		return
 	}
+	userInfo := map[string]any{
+		"userId": current.User.ID,
+		"email": current.User.Email,
+		"expiresAt": formatTimestamp(current.Session.ExpiresAt),
+	}
+	handler.logger.Event("account_accessed", userInfo)
 	if err := handler.renderPage(responseWriter, http.StatusOK, current, ""); err != nil {
 		handler.internalError(responseWriter, request, err)
 	}
